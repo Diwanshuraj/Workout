@@ -21,7 +21,7 @@ class AppController {
     ];
 
     // Flagship Video & Gym Form Showcase State
-    this.heroMode = "cinematic"; // "cinematic" or "gym"
+    this.heroMode = "gym"; // "gym" (animated workout demo) or "cinematic"
     this.isAudioMuted = false;
   }
 
@@ -65,6 +65,8 @@ class AppController {
     this.setupCounterAnimation();
     this.setupTelemetrySimulation();
 
+    // 8. Default to live animated workout form showcase
+    this.setHeroMode("gym");
   }
 
   // --- GYMLIFE DYNAMIC SECTIONS RENDERING ---

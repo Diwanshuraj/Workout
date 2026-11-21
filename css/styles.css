@@ -269,14 +269,19 @@ a:hover {
 .brand-logo-img {
   width: 44px;
   height: 44px;
+  border-radius: 50%;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(243, 97, 0, 0.6));
+  background: radial-gradient(circle at 35% 30%, rgba(243, 97, 0, 0.25) 0%, rgba(10, 10, 10, 0.95) 75%);
+  border: 1.5px solid var(--primary-color);
+  box-shadow: 0 0 12px rgba(243, 97, 0, 0.55);
+  padding: 3px;
   flex-shrink: 0;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .brand-logo:hover .brand-logo-img {
   transform: scale(1.08) rotate(-3deg);
+  box-shadow: 0 0 20px rgba(243, 97, 0, 0.85);
 }
 
 .brand-logo .brand-highlight {
@@ -329,7 +334,7 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 26px;
+  padding: 12px 28px;
   background-color: var(--primary-color);
   color: #ffffff;
   font-size: 0.9rem;
@@ -338,24 +343,28 @@ a:hover {
   cursor: pointer;
   transition: var(--transition);
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 50px;
 }
 
 .btn-gymlife:hover {
   background-color: var(--primary-hover);
   color: #ffffff;
-  box-shadow: 0 4px 18px var(--primary-glow);
+  box-shadow: 0 4px 22px var(--primary-glow);
+  transform: translateY(-2px);
 }
 
 .btn-gymlife-outline {
   background-color: transparent;
   border: 2px solid var(--border-color);
   color: var(--text-white);
+  border-radius: 50px;
 }
 
 .btn-gymlife-outline:hover {
   border-color: var(--primary-color);
   color: var(--primary-color);
+  box-shadow: 0 4px 18px rgba(243, 97, 0, 0.25);
+  transform: translateY(-2px);
 }
 
 .btn-hamburger {
@@ -722,12 +731,23 @@ a:hover {
 .hero-video-frame {
   position: relative;
   width: 100%;
-  height: 250px;
+  height: 290px;
   background: #000000;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.hero-gym-showcase {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .hero-video-img {
@@ -772,8 +792,8 @@ a:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 6px 12px;
-  border-radius: 4px;
+  padding: 6px 16px;
+  border-radius: 50px;
   cursor: pointer;
   white-space: nowrap;
   transition: var(--transition);
@@ -782,6 +802,7 @@ a:hover {
 .hero-play-action-btn:hover {
   background: var(--primary-hover);
   transform: translateX(2px);
+  box-shadow: 0 2px 12px var(--primary-glow);
 }
 
 .hero-switcher-chips {
@@ -804,8 +825,8 @@ a:hover {
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 700;
-  padding: 5px 12px;
-  border-radius: 4px;
+  padding: 5px 14px;
+  border-radius: 20px;
   cursor: pointer;
   white-space: nowrap;
   transition: var(--transition);

@@ -48,7 +48,7 @@
     <div class="container header-inner">
       <!-- GymLife Brand Logo with Athlete Silhouette -->
       <a href="#home" class="brand-logo" onclick="window.app.scrollToSection('home', event)">
-        <img src="assets/images/gymlife-logo-transparent.png" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
+        <img src="assets/images/gymlife-logo-oval.svg" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
         <span>GYM<span class="brand-highlight">LIFE</span></span>
       </a>
 
@@ -87,7 +87,7 @@
       </video>
       <div class="hero-fullscreen-video-overlay"></div>
       <div class="hero-fullscreen-watermark-badge">
-        <img src="assets/images/gymlife-logo-transparent.png" alt="GYMLIFE Athlete Logo" class="fullscreen-watermark-logo" />
+        <img src="assets/images/gymlife-logo-oval.svg" alt="GYMLIFE Athlete Logo" class="fullscreen-watermark-logo" />
         <div class="fullscreen-watermark-text">
           <span class="fs-title">GYM<span class="brand-highlight">LIFE</span></span>
           <span class="fs-sub">OFFICIAL APP</span>
@@ -189,23 +189,37 @@
           <div class="hero-interactive-card">
             <div class="hero-card-header">
               <div class="hero-mode-switch">
-                <button class="mode-pill active" id="heroModeCinematicBtn" onclick="window.app.setHeroMode('cinematic')">🎬 CINEMATIC VIDEO</button>
-                <button class="mode-pill" id="heroModeGymBtn" onclick="window.app.setHeroMode('gym')">🏋️ LIVE FORM GIFS</button>
+                <button class="mode-pill active" id="heroModeGymBtn" onclick="window.app.setHeroMode('gym')">🏋️ LIVE FORM ANIMATION</button>
+                <button class="mode-pill" id="heroModeCinematicBtn" onclick="window.app.setHeroMode('cinematic')">🎬 CINEMATIC VIDEO</button>
               </div>
-              <span class="hero-pill-badge" id="heroExerciseMuscle">HD Motion &bull; 60 FPS</span>
+              <span class="hero-pill-badge" id="heroExerciseMuscle">Chest &bull; Barbell</span>
             </div>
 
-            <!-- Frame Container (Cinematic Video / Gym Demonstration) -->
+            <!-- Frame Container (Gym Animation / Cinematic Video) -->
             <div class="hero-video-frame">
-              <!-- 1. Flagship Cinematic Video Frame (User Video with GYMLIFE Branding) -->
-              <div id="heroCinematicFrame" class="hero-cinematic-showcase">
-                <video id="heroCinematicVideo" class="hero-cinematic-video" autoplay loop muted playsinline preload="auto">
+              <!-- 1. Gym Video GIF Animation Frame (Live by default) -->
+              <div id="heroGymFrame" class="hero-gym-showcase">
+                <img id="heroExerciseVideo" src="https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-bench-press.gif" alt="Workout Demonstration" class="hero-video-img" />
+                <div class="hero-video-overlay-bar">
+                  <div class="hero-ex-info">
+                    <h4 id="heroExerciseTitle">Barbell Bench Press</h4>
+                    <span id="heroExerciseSub">4 Sets &bull; 8-10 Reps &bull; 90s Rest</span>
+                  </div>
+                  <button class="hero-play-action-btn" onclick="window.app.addExerciseToWorkout('ex_bench_press'); window.app.switchTrackerTab('workout');" title="Train this movement">
+                    <span>Train Now &rarr;</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Flagship Cinematic Video Frame (User Video with GYMLIFE Branding) -->
+              <div id="heroCinematicFrame" class="hero-cinematic-showcase hidden">
+                <video id="heroCinematicVideo" class="hero-cinematic-video" loop muted playsinline preload="auto">
                   <source src="assets/video/workout-cinematic.mp4" type="video/mp4" />
                 </video>
 
                 <!-- GYMLIFE Official Brand Replacement Overlay Badge -->
                 <div class="video-brand-replacement-plate">
-                  <img src="assets/images/gymlife-logo-transparent.png" alt="GYMLIFE Athlete Logo" class="plate-logo-img" />
+                  <img src="assets/images/gymlife-logo-oval.svg" alt="GYMLIFE Athlete Logo" class="plate-logo-img" />
                   <div class="plate-text-wrap">
                     <span class="plate-brand-name">GYM<span class="brand-highlight">LIFE</span></span>
                     <span class="plate-tagline">TRAIN WITH PASSION</span>
@@ -229,24 +243,19 @@
                   </div>
                 </div>
               </div>
-
-              <!-- 2. Gym Video GIF Frame (hidden when cinematic mode is active) -->
-              <div id="heroGymFrame" class="hero-gym-showcase hidden">
-                <img id="heroExerciseVideo" src="https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-bench-press.gif" alt="Workout Demonstration" class="hero-video-img" />
-                <div class="hero-video-overlay-bar">
-                  <div class="hero-ex-info">
-                    <h4 id="heroExerciseTitle">Barbell Bench Press</h4>
-                    <span id="heroExerciseSub">4 Sets &bull; 8-10 Reps &bull; 90s Rest</span>
-                  </div>
-                  <button class="hero-play-action-btn" onclick="window.app.addExerciseToWorkout('ex_bench_press'); window.app.switchTrackerTab('workout');" title="Train this movement">
-                    <span>Train Now &rarr;</span>
-                  </button>
-                </div>
-              </div>
             </div>
 
-            <!-- Cinematic Quick Controls Bar -->
-            <div id="heroCinematicControls" class="cinematic-controls-dock">
+            <!-- Quick Workout Switcher Chips (Gym GIF Mode - Visible by default) -->
+            <div id="heroGymControls" class="hero-switcher-chips">
+              <button class="chip-btn active" onclick="window.app.switchHeroExercise('ex_bench_press', this)">Bench Press</button>
+              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_squat', this)">Squat</button>
+              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_deadlift', this)">Deadlift</button>
+              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_curl', this)">Bicep Curl</button>
+              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_overhead_press', this)">Shoulders</button>
+            </div>
+
+            <!-- Cinematic Quick Controls Bar (Hidden until switched) -->
+            <div id="heroCinematicControls" class="cinematic-controls-dock hidden">
               <div class="cinematic-dock-info">
                 <span class="pulse-dot"></span>
                 <span>STREAMING APP DEMO &bull; 1080P HD</span>
@@ -255,14 +264,6 @@
                 Expand Full Video &rarr;
               </button>
             </div>
-
-            <!-- Quick Workout Switcher Chips (Gym GIF Mode) -->
-            <div id="heroGymControls" class="hero-switcher-chips hidden">
-              <button class="chip-btn active" onclick="window.app.switchHeroExercise('ex_bench_press', this)">Bench Press</button>
-              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_squat', this)">Squat</button>
-              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_deadlift', this)">Deadlift</button>
-              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_barbell_curl', this)">Bicep Curl</button>
-              <button class="chip-btn" onclick="window.app.switchHeroExercise('ex_overhead_press', this)">Shoulders</button>
             </div>
 
             <!-- Live Workout Telemetry & ECG Monitor -->
@@ -683,7 +684,7 @@
       <div class="footer-top-grid">
         <div>
           <a href="#home" class="brand-logo mb-3" style="display: inline-flex; align-items: center; gap: 10px;">
-            <img src="assets/images/gymlife-logo-transparent.png" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
+            <img src="assets/images/gymlife-logo-oval.svg" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
             <span>GYM<span class="brand-highlight">LIFE</span></span>
           </a>
           <p class="footer-text">
@@ -782,7 +783,7 @@
   <aside id="mobileDrawer" class="mobile-drawer">
     <div class="drawer-header">
       <div class="brand-logo" onclick="window.app.scrollToSection('home'); window.app.closeMobileDrawer();" style="display: flex; align-items: center; gap: 10px;">
-        <img src="assets/images/gymlife-logo-transparent.png" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
+        <img src="assets/images/gymlife-logo-oval.svg" alt="GYMLIFE Athlete Logo" class="brand-logo-img" />
         <span>GYM<span class="brand-highlight">LIFE</span></span>
       </div>
       <button class="modal-close" onclick="window.app.closeMobileDrawer()">&times;</button>
