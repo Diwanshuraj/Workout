@@ -96,40 +96,76 @@ class AppController {
 
   renderGymLifePricing() {
     const grid = document.getElementById("gymlifePricingGrid");
-    if (!grid || typeof GYMLIFE_PRICING === "undefined") return;
+    if (!grid) return;
 
-    grid.innerHTML = GYMLIFE_PRICING.map(
-      (plan) => `
-      <div class="pricing-card reveal-item ${plan.popular ? "popular featured-pricing-glow" : ""}">
-        <h3 class="pricing-plan-title">${Helpers.escapeHtml(plan.title)}</h3>
-        <div class="pricing-price-tag">
-          <span>$</span>${plan.price}
+    const plans = [
+      {
+        title: "STARTER PRO PLAN",
+        price: "39",
+        period: "per month",
+        billing: "No hidden fees",
+        featured: true,
+        desc: "Start your fitness journey with personalized workouts, guided routines, and smart tracking built for consistency and strong foundations."
+      },
+      {
+        title: "PRO PERFORMANCE PLAN",
+        price: "79",
+        period: "per month",
+        billing: "Best value",
+        featured: false,
+        desc: "Unlock full coaching with real-time analytics, expert hypertrophy splits, and nutrition calculators designed for faster, measurable results."
+      }
+    ];
+
+    grid.innerHTML = plans
+      .map(
+        (plan) => `
+      <div class="nf-pricing-card ${plan.featured ? "featured" : ""}">
+        <div class="nf-pricing-card-top">
+          <div class="nf-price-display">
+            <div class="nf-price-amount">$${plan.price}<span>/${plan.period.replace("per ", "").slice(0, 2)}</span></div>
+            <div class="nf-price-sub">${Helpers.escapeHtml(plan.billing)}</div>
+          </div>
+          <div class="nf-avatar-stack nf-pricing-avatars">
+            <img src="assets/images/trainer-1.jpg" alt="Member" />
+            <img src="assets/images/trainer-2.jpg" alt="Member" />
+            <img src="assets/images/trainer-4.jpg" alt="Member" />
+          </div>
         </div>
-        <div class="pricing-period">${Helpers.escapeHtml(plan.period)}</div>
-        <ul class="pricing-features-list">
-          ${plan.features.map((f) => `<li>&bull; ${Helpers.escapeHtml(f)}</li>`).join("")}
-        </ul>
-        <button class="btn-gymlife ${plan.popular ? "" : "btn-gymlife-outline"} w-full" onclick="window.app.handleEnroll('${plan.title}')">
-          Enroll Now
-        </button>
+        <div>
+          <h3 class="nf-pricing-plan-name">${Helpers.escapeHtml(plan.title)}</h3>
+          <button class="nf-btn-red nf-pricing-cta" onclick="window.app.handleEnroll('${plan.title}')">
+            Start Training
+          </button>
+          <p class="nf-pricing-desc">${Helpers.escapeHtml(plan.desc)}</p>
+        </div>
       </div>
     `
-    ).join("");
+      )
+      .join("");
   }
 
   renderGymLifeTrainers() {
     const grid = document.getElementById("gymlifeTrainersGrid");
     if (!grid || typeof GYMLIFE_TRAINERS === "undefined") return;
 
+    const trainerImages = [
+      "assets/images/trainer-1.jpg",
+      "assets/images/trainer-2.jpg",
+      "assets/images/trainer-3.jpg",
+      "assets/images/trainer-4.jpg"
+    ];
+
     grid.innerHTML = GYMLIFE_TRAINERS.map(
-      (tr) => `
-      <div class="trainer-card reveal-item">
-        <div class="trainer-avatar-box">
-          ${tr.name.split(" ").map((n) => n[0]).join("")}
+      (tr, idx) => `
+      <div class="nf-trainer-card">
+        <div class="nf-trainer-photo-wrap">
+          <img src="${trainerImages[idx % trainerImages.length]}" alt="${Helpers.escapeHtml(tr.name)}" loading="lazy" />
         </div>
-        <h4 class="trainer-name">${Helpers.escapeHtml(tr.name)}</h4>
-        <div class="trainer-role">${Helpers.escapeHtml(tr.role)}</div>
-        <p class="trainer-specialty">${Helpers.escapeHtml(tr.specialty)}</p>
+        <div class="nf-trainer-meta">
+          <h4 class="nf-trainer-name">${Helpers.escapeHtml(tr.name)}</h4>
+          <div class="nf-trainer-role">${Helpers.escapeHtml(tr.specialty)}</div>
+        </div>
       </div>
     `
     ).join("");
@@ -180,14 +216,62 @@ class AppController {
     }
   }
 
-  // --- CONTACT FORM SUBMISSION (Matching ThemeWagon contact.html) ---
-  handleContactSubmit(event) {
+  // --- CONTACT FORM SUBMISSION (Connected to /api/contact -> Supabase) ---
+  async handleContactSubmit(event) {
     event.preventDefault();
-    const name = document.getElementById("contactName")?.value || "Athlete";
-    const email = document.getElementById("contactEmail")?.value || "";
+    const form = document.getElementById("gymlifeContactForm");
+    const name = (document.getElementById("contactName")?.value || "").trim();
+    const email = (document.getElementById("contactEmail")?.value || "").trim();
+    const phoneOrWebsite = (document.getElementById("contactWebsite")?.value || "").trim();
+    const message = (document.getElementById("contactMessage")?.value || "").trim();
 
-    this.showToast(`Thank you, ${name}! Your comment has been submitted.`, "success");
-    document.getElementById("gymlifeContactForm")?.reset();
+    if (!name || !email || !message) {
+      this.showToast("Please fill in name, email, and message.", "error");
+      return;
+    }
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phoneOrWebsite, message })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        this.showToast(data.error || "Could not submit message.", "error");
+        return;
+      }
+      this.showToast(data.message || `Thank you, ${name}! Message received.`, "success");
+      form?.reset();
+    } catch {
+      this.showToast("Network error while sending message.", "error");
+    }
+  }
+
+  // --- NEWSLETTER SUBSCRIPTION (Connected to /api/newsletter -> Supabase) ---
+  async handleNewsletterSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+    const input = form.querySelector('input[type="email"]');
+    const email = (input?.value || "").trim();
+    if (!email) return;
+
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        this.showToast(data.error || "Could not subscribe.", "error");
+        return;
+      }
+      this.showToast(data.message || "Subscribed!", "success");
+      form.reset();
+    } catch {
+      this.showToast("Network error while subscribing.", "error");
+    }
   }
 
   handleEnroll(planTitle) {
@@ -430,7 +514,7 @@ class AppController {
         speedX: (Math.random() - 0.5) * 0.4,
         alpha: Math.random() * 0.55 + 0.2,
         pulseSpeed: Math.random() * 0.02 + 0.01,
-        color: Math.random() > 0.3 ? "#f36100" : "#ff9933"
+        color: Math.random() > 0.3 ? "#ff2e1f" : "#ff6b5c"
       });
     }
 

@@ -376,7 +376,7 @@ class DashboardComponent {
 
     // Get dynamic theme color from CSS variables
     const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim() ||
-      getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#f36100';
+      getComputedStyle(document.documentElement).getPropertyValue('--accent-primary').trim() || '#ff2e1f';
 
     days.forEach((day, idx) => {
       const x = padLeft + idx * step + (step - barWidth) / 2;

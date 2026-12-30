@@ -1,0 +1,1757 @@
+/* ==========================================================================
+   NEUROFIT x GYMLIFE — Obsidian & Crimson Athletic UI Theme System
+   Ultra-high-contrast pitch-black canvas (#050505), crisp charcoal bento
+   surfaces (#0f0f0f), surgical hairline borders, crimson red (#ff2e1f),
+   white spotlight radial glow, and condensed Anton/Oswald display type.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+
+:root {
+  /* Core Palette — exact match to reference screenshots */
+  --nf-bg: #050505;
+  --nf-bg-elevated: #0a0a0a;
+  --nf-surface: #0f0f0f;
+  --nf-surface-2: #141414;
+  --nf-surface-hover: #1a1a1a;
+  --nf-red: #ff2e1f;
+  --nf-red-dark: #c91d12;
+  --nf-red-glow: rgba(255, 46, 31, 0.35);
+  --nf-green: #22c55e;
+  --nf-gold: #f5b942;
+  --nf-white: #ffffff;
+  --nf-text: #f3f3f3;
+  --nf-muted: #9a9a9a;
+  --nf-dim: #666666;
+  --nf-border: rgba(255, 255, 255, 0.08);
+  --nf-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Override legacy GymLife / Tracker variables seamlessly */
+  --primary-color: #ff2e1f;
+  --primary-hover: #e02214;
+  --primary-glow: rgba(255, 46, 31, 0.35);
+  --accent-primary: #ff2e1f;
+  --accent-primary-hover: #e02214;
+  --accent-primary-glow: rgba(255, 46, 31, 0.35);
+  --accent-glow: rgba(255, 46, 31, 0.35);
+  --accent-gradient: linear-gradient(135deg, #ff2e1f 0%, #c91d12 100%);
+  --btn-text-on-accent: #ffffff;
+
+  --accent-cyan: #ff5c50;
+  --accent-purple: #ff2e1f;
+  --accent-amber: #f5b942;
+  --accent-rose: #ff2e1f;
+
+  --bg-dark: #050505;
+  --bg-darker: #080808;
+  --bg-surface: #111111;
+  --bg-card: #0f0f0f;
+  --bg-card-hover: #171717;
+  --bg-glass: rgba(5, 5, 5, 0.86);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-primary: rgba(255, 46, 31, 0.45);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+
+  --text-white: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+  --text-gray: #a3a3a3;
+  --text-muted: #7a7a7a;
+
+  /* Display & Body Typography */
+  --font-display: 'Anton', 'Oswald', sans-serif;
+  --font-heading: 'Anton', 'Oswald', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --nav-height: 76px;
+  --container-max: 1320px;
+  --radius-nf: 4px;
+  --radius-card: 6px;
+}
+
+/* Global Reset & Base */
+html {
+  background: var(--nf-bg);
+  color: var(--nf-text);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--nf-bg) !important;
+  color: var(--nf-text) !important;
+  font-family: var(--font-body) !important;
+  margin: 0;
+  padding: 0 !important;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: var(--container-max) !important;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 40px;
+  }
+}
+
+/* Typography Helpers */
+.nf-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+  color: var(--nf-white);
+  font-weight: 400;
+}
+
+.nf-red {
+  color: var(--nf-red) !important;
+}
+
+.nf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e5e5e5;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.nf-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nf-green);
+  box-shadow: 0 0 8px var(--nf-green);
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.nf-btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--nf-red);
+  color: #ffffff;
+  border: 1px solid var(--nf-red);
+  padding: 12px 26px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nf-btn-red:hover {
+  background: #e22214;
+  border-color: #e22214;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 46, 31, 0.35);
+  color: #ffffff;
+}
+
+.nf-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid var(--nf-border-strong);
+  padding: 10px 24px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nf-btn-outline:hover {
+  background: #ffffff;
+  color: #050505;
+  border-color: #ffffff;
+}
+
+/* Override legacy buttons inside tracker */
+.btn-gymlife {
+  background: var(--nf-red) !important;
+  border: 1px solid var(--nf-red) !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+  font-family: var(--font-body) !important;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  padding: 12px 24px !important;
+}
+
+.btn-gymlife:hover {
+  background: #e02214 !important;
+  border-color: #e02214 !important;
+  box-shadow: 0 8px 24px rgba(255, 46, 31, 0.32) !important;
+}
+
+.btn-gymlife-outline {
+  background: transparent !important;
+  border: 1px solid var(--nf-border-strong) !important;
+  color: #ffffff !important;
+}
+
+.btn-gymlife-outline:hover {
+  background: #ffffff !important;
+  color: #050505 !important;
+  border-color: #ffffff !important;
+}
+
+/* ==========================================================================
+   MINIMAL NAVBAR (Exact match to NeuroFit Screenshots 1 & 3)
+   ========================================================================== */
+.top-contact-bar {
+  display: none !important;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  background: rgba(5, 5, 5, 0.84) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-logo.nf-brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display) !important;
+  font-size: 1.55rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  color: #ffffff !important;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.brand-logo.nf-brand .brand-highlight {
+  color: var(--nf-red) !important;
+}
+
+.main-nav-links {
+  display: none;
+  align-items: center;
+  gap: 32px;
+}
+
+@media (min-width: 960px) {
+  .main-nav-links {
+    display: flex;
+  }
+}
+
+.main-nav-links .nav-link {
+  font-family: var(--font-body) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  color: #b5b5b5 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.main-nav-links .nav-link::after {
+  display: none !important;
+}
+
+.main-nav-links .nav-link:hover,
+.main-nav-links .nav-link.active {
+  color: #ffffff !important;
+}
+
+.header-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-cta-group .nf-nav-join {
+  padding: 10px 26px;
+  font-size: 0.8rem;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .header-cta-group .nf-nav-join {
+    display: inline-flex;
+  }
+}
+
+.btn-hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid var(--nf-border-strong);
+  border-radius: 2px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+@media (min-width: 960px) {
+  .btn-hamburger {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   SECTION 1: HERO (Exact match to NeuroFit Images 1 & 3)
+   ========================================================================== */
+.nf-hero {
+  position: relative;
+  background: var(--nf-bg);
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 36px 0 40px;
+}
+
+.nf-hero-spotlight {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  transform: translate(-50%, -48%);
+  width: min(760px, 95vw);
+  height: min(760px, 95vw);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(190, 190, 195, 0.14) 28%,
+    rgba(40, 40, 44, 0.08) 52%,
+    rgba(5, 5, 5, 0) 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nf-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  width: 100%;
+}
+
+@media (min-width: 980px) {
+  .nf-hero-inner {
+    grid-template-columns: 1.02fr 1.18fr 0.66fr;
+    gap: 12px;
+    min-height: 600px;
+  }
+}
+
+/* Hero Left Column */
+.nf-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  z-index: 3;
+}
+
+.nf-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.3rem, 6.2vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.nf-title-top-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nf-inline-thumb {
+  width: 78px;
+  height: 48px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #141414;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.nf-inline-thumb:hover {
+  transform: scale(1.06);
+  border-color: var(--nf-red);
+}
+
+.nf-inline-thumb img,
+.nf-inline-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nf-inline-thumb::after {
+  content: '▶';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.nf-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.nf-hero-stats {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 8px;
+  flex-wrap: wrap;
+}
+
+.nf-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nf-stat-value {
+  font-family: var(--font-body);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.nf-stat-label {
+  font-size: 0.7rem;
+  color: var(--nf-muted);
+  font-weight: 400;
+}
+
+/* Hero Center Athlete Visual */
+.nf-hero-center {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 400px;
+}
+
+@media (min-width: 980px) {
+  .nf-hero-center {
+    min-height: 580px;
+    margin: 0 -40px -40px;
+  }
+}
+
+.nf-hero-athlete-img {
+  width: 100%;
+  max-width: 560px;
+  max-height: 620px;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 92% at 50% 48%, #000 58%, transparent 100%);
+  filter: contrast(1.06) brightness(1.02);
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Right Column: Reviews + Stacked Tagline */
+.nf-hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  text-align: right;
+  gap: 28px;
+  z-index: 3;
+}
+
+@media (min-width: 980px) {
+  .nf-hero-right {
+    align-self: stretch;
+    padding: 40px 0 36px;
+  }
+}
+
+@media (max-width: 979px) {
+  .nf-hero-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+.nf-reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nf-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.nf-avatar-stack img,
+.nf-avatar-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #050505;
+  object-fit: cover;
+  object-position: top center;
+  margin-left: -10px;
+  background: #1f1f1f;
+}
+
+.nf-avatar-stack img:first-child,
+.nf-avatar-dot:first-child {
+  margin-left: 0;
+}
+
+.nf-reviews-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.nf-stars {
+  color: var(--nf-gold);
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.nf-reviews-text {
+  font-size: 0.7rem;
+  color: var(--nf-muted);
+}
+
+.nf-hero-sub-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.3rem);
+  line-height: 0.96;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECTION 2: PROVEN RESULTS BENTO GRID (Exact match to NeuroFit Image 1)
+   ========================================================================== */
+.nf-bento-section {
+  padding: 56px 0 84px;
+  background: var(--nf-bg);
+}
+
+.nf-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .nf-bento-grid {
+    grid-template-columns: 340px 1fr;
+    gap: 18px;
+  }
+}
+
+/* Left Bento Column */
+.nf-bento-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nf-satisfaction-card {
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  padding: 28px 26px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nf-satisfaction-num {
+  font-family: var(--font-body);
+  font-size: 2.35rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.nf-satisfaction-label {
+  font-size: 0.78rem;
+  color: var(--nf-muted);
+}
+
+.nf-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nf-quick-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nf-quick-link-row:hover {
+  background: var(--nf-surface-hover);
+  border-color: rgba(255, 46, 31, 0.45);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.nf-ql-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nf-ql-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--nf-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.nf-ql-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nf-ql-arrow {
+  color: var(--nf-muted);
+  font-size: 0.95rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nf-quick-link-row:hover .nf-ql-arrow {
+  color: var(--nf-red);
+  transform: translate(2px, -2px);
+}
+
+/* Right Bento Column */
+.nf-bento-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nf-proven-card {
+  position: relative;
+  background: #0b0b0b;
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  min-height: 270px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: flex-end;
+}
+
+@media (min-width: 720px) {
+  .nf-proven-card {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+  }
+}
+
+.nf-proven-img-wrap {
+  position: relative;
+  height: 260px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nf-proven-img-wrap img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: lighten;
+}
+
+.nf-proven-copy {
+  padding: 28px 34px;
+  text-align: right;
+  z-index: 2;
+}
+
+@media (max-width: 719px) {
+  .nf-proven-copy {
+    text-align: left;
+  }
+}
+
+.nf-proven-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.1vw, 2.7rem);
+  line-height: 0.96;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.nf-bento-bottom-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+@media (max-width: 520px) {
+  .nf-bento-bottom-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nf-metric-tile {
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  transition: border-color 0.2s ease;
+}
+
+.nf-metric-tile:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nf-metric-tile-num {
+  font-family: var(--font-body);
+  font-size: 2.3rem;
+  font-weight: 500;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.nf-metric-tile-desc {
+  font-size: 0.78rem;
+  color: var(--nf-muted);
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   SECTION 3: PROGRAMS (Exact match to NeuroFit Image 2 Laptop Screen!)
+   ========================================================================== */
+.nf-programs-section {
+  padding: 84px 0;
+  background: var(--nf-bg);
+}
+
+.nf-section-split-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: flex-end;
+  margin-bottom: 42px;
+}
+
+@media (min-width: 820px) {
+  .nf-section-split-header {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+  }
+}
+
+.nf-split-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 390px;
+}
+
+.nf-split-desc {
+  font-size: 0.85rem;
+  color: var(--nf-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.nf-split-right-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.45rem);
+  line-height: 0.94;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (min-width: 820px) {
+  .nf-split-right-headline.align-right {
+    text-align: right;
+  }
+}
+
+/* 3-Column Tall Program Cards (exact match to Image 2) */
+.nf-programs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .nf-programs-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+}
+
+.nf-program-card {
+  position: relative;
+  height: 440px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--nf-border);
+  background: #0d0d0d;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px 28px;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.nf-program-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 46, 31, 0.55);
+}
+
+.nf-program-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s ease;
+  z-index: 0;
+}
+
+.nf-program-card:hover .nf-program-card-bg {
+  transform: scale(1.06);
+}
+
+.nf-program-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.32) 48%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  z-index: 1;
+}
+
+.nf-program-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nf-level-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 3px;
+}
+
+.nf-program-bottom {
+  position: relative;
+  z-index: 2;
+  max-width: 240px;
+}
+
+.nf-program-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  line-height: 0.95;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.nf-program-sub {
+  font-size: 0.74rem;
+  color: #d4d4d4;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* Additional compact classes strip below the 3 flagship cards */
+.classes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 16px !important;
+  margin-top: 22px;
+}
+
+.class-card {
+  background: var(--nf-surface) !important;
+  border: 1px solid var(--nf-border) !important;
+  border-radius: 4px !important;
+  padding: 24px !important;
+  transition: all 0.25s ease !important;
+}
+
+.class-card:hover {
+  border-color: rgba(255, 46, 31, 0.5) !important;
+  background: var(--nf-surface-2) !important;
+  transform: translateY(-2px);
+}
+
+.class-header-badge {
+  background: rgba(255, 46, 31, 0.14) !important;
+  color: var(--nf-red) !important;
+  border: 1px solid rgba(255, 46, 31, 0.3) !important;
+  border-radius: 2px !important;
+  font-size: 0.68rem !important;
+  padding: 4px 10px !important;
+}
+
+.class-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.35rem !important;
+  letter-spacing: 0.02em !important;
+  margin: 14px 0 8px !important;
+}
+
+.class-desc {
+  color: var(--nf-muted) !important;
+  font-size: 0.82rem !important;
+}
+
+/* ==========================================================================
+   SECTION 4: INTERACTIVE WORKOUT TRACKER (Seamless NeuroFit Skin)
+   ========================================================================== */
+.page-section,
+.page-section-alt {
+  background: var(--nf-bg) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 84px 0 !important;
+}
+
+.page-section-alt {
+  background: #080808 !important;
+}
+
+.section-title-wrap {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.section-subtitle-tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e5e5e5 !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  margin-bottom: 14px !important;
+}
+
+.section-subtitle-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nf-green);
+  box-shadow: 0 0 8px var(--nf-green);
+}
+
+.section-title-gymlife {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.1rem, 4vw, 3.3rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  line-height: 0.96 !important;
+  color: #ffffff !important;
+}
+
+.section-title-gymlife::after {
+  display: none !important;
+}
+
+/* Tracker Tabs */
+.tracker-nav-wrapper {
+  margin-bottom: 28px;
+}
+
+.tracker-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: var(--nf-surface) !important;
+  border: 1px solid var(--nf-border) !important;
+  border-radius: 4px !important;
+  padding: 6px !important;
+}
+
+.tracker-tab-btn {
+  background: transparent !important;
+  color: var(--nf-muted) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  padding: 10px 18px !important;
+  transition: all 0.2s ease !important;
+}
+
+.tracker-tab-btn:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.tracker-tab-btn.active {
+  background: var(--nf-red) !important;
+  color: #ffffff !important;
+  border-color: var(--nf-red) !important;
+  box-shadow: 0 6px 20px rgba(255, 46, 31, 0.3) !important;
+}
+
+/* Tracker internal cards & widgets */
+.card,
+.stat-card,
+.mini-routine-card,
+.exercise-card,
+.routine-card,
+.log-card,
+.calc-card,
+.bmi-table-card,
+.bmi-form-card,
+.contact-info-box,
+.contact-form-card {
+  background: var(--nf-surface) !important;
+  border: 1px solid var(--nf-border) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+
+.stat-card:hover,
+.exercise-card:hover,
+.routine-card:hover {
+  border-color: rgba(255, 46, 31, 0.45) !important;
+}
+
+.btn-primary {
+  background: var(--nf-red) !important;
+  border-color: var(--nf-red) !important;
+  color: #ffffff !important;
+  border-radius: 2px !important;
+}
+
+.btn-primary:hover {
+  background: #e02214 !important;
+}
+
+.badge-primary,
+.badge-emerald {
+  background: rgba(255, 46, 31, 0.14) !important;
+  color: #ff695d !important;
+  border: 1px solid rgba(255, 46, 31, 0.3) !important;
+  border-radius: 2px !important;
+}
+
+.gymlife-input,
+.gymlife-textarea,
+select.gymlife-input,
+.form-input,
+.form-select {
+  background: #090909 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 3px !important;
+  color: #ffffff !important;
+  font-family: var(--font-body) !important;
+}
+
+.gymlife-input:focus,
+.gymlife-textarea:focus,
+.form-input:focus {
+  border-color: var(--nf-red) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(255, 46, 31, 0.18) !important;
+}
+
+/* ==========================================================================
+   SECTION 5: TRAINERS / ELITE COACHES (Exact match to NeuroFit Image 1 Right)
+   ========================================================================== */
+.nf-trainers-section {
+  padding: 88px 0;
+  background: var(--nf-bg);
+}
+
+.nf-trainers-header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 44px;
+}
+
+@media (min-width: 820px) {
+  .nf-trainers-header {
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: flex-end;
+  }
+}
+
+.nf-trainers-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+  line-height: 0.94;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+  max-width: 560px;
+}
+
+.nf-trainers-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .nf-trainers-side {
+    max-width: 340px;
+    justify-self: end;
+  }
+}
+
+.nf-trainers-grid,
+.trainers-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 16px !important;
+}
+
+@media (min-width: 900px) {
+  .nf-trainers-grid,
+  .trainers-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 18px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .nf-trainers-grid,
+  .trainers-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.nf-trainer-card {
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.nf-trainer-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 46, 31, 0.5);
+}
+
+.nf-trainer-photo-wrap {
+  aspect-ratio: 4 / 4.35;
+  background: #141414;
+  overflow: hidden;
+  position: relative;
+}
+
+.nf-trainer-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  filter: contrast(1.06) saturate(0.92);
+  transition: transform 0.45s ease, filter 0.3s ease;
+}
+
+.nf-trainer-card:hover .nf-trainer-photo-wrap img {
+  transform: scale(1.04);
+  filter: contrast(1.08) saturate(1.05);
+}
+
+.nf-trainer-meta {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nf-trainer-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.nf-trainer-role {
+  font-size: 0.72rem;
+  color: var(--nf-muted);
+}
+
+/* ==========================================================================
+   SECTION 6: PRICING PLANS (Exact match to NeuroFit Image 1 Right)
+   ========================================================================== */
+.nf-pricing-section {
+  padding: 88px 0;
+  background: var(--nf-bg);
+}
+
+.nf-pricing-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.nf-pricing-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  line-height: 0.94;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.nf-pricing-grid,
+.pricing-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 20px !important;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+@media (min-width: 780px) {
+  .nf-pricing-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+.nf-pricing-card {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid var(--nf-border);
+  overflow: hidden;
+  padding: 36px 34px 38px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  background-color: #0d0d0d;
+  background-image:
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.72), rgba(5, 5, 5, 0.94)),
+    url('../assets/images/pricing-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.nf-pricing-card.featured {
+  border-color: rgba(255, 46, 31, 0.4);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(255, 46, 31, 0.26) 0%, transparent 56%),
+    linear-gradient(to bottom, rgba(16, 6, 5, 0.76), rgba(5, 5, 5, 0.95)),
+    url('../assets/images/pricing-bg.jpg');
+}
+
+.nf-pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--nf-red);
+}
+
+.nf-pricing-card-top {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.nf-pricing-avatars {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+@media (max-width: 480px) {
+  .nf-pricing-avatars {
+    display: none;
+  }
+}
+
+.nf-price-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.nf-price-amount {
+  font-family: var(--font-body);
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.nf-price-amount span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--nf-muted);
+}
+
+.nf-price-sub {
+  font-size: 0.72rem;
+  color: var(--nf-muted);
+}
+
+.nf-pricing-plan-name {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 22px 0 18px;
+  letter-spacing: 0.01em;
+}
+
+.nf-pricing-cta {
+  width: 100%;
+  max-width: 240px;
+  margin-bottom: 20px;
+}
+
+.nf-pricing-desc {
+  font-size: 0.8rem;
+  color: #b5b5b5;
+  line-height: 1.55;
+  max-width: 390px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   SECTION 7: TESTIMONIAL & TRANSFORMATION BENTO (NeuroFit Image 1 Bottom)
+   ========================================================================== */
+.nf-transform-section {
+  padding: 56px 0 88px;
+  background: var(--nf-bg);
+}
+
+.nf-transform-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 920px) {
+  .nf-transform-grid {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+.nf-quote-card {
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.nf-quote-brand {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.nf-quote-text {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #c8c8c8;
+  margin: 24px 0;
+}
+
+.nf-quote-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nf-quote-author img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.nf-quote-author strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.nf-quote-author span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--nf-muted);
+}
+
+.nf-transform-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nf-runner-banner {
+  position: relative;
+  background: #080808;
+  border: 1px solid var(--nf-border);
+  border-radius: 4px;
+  min-height: 220px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 30px 36px;
+}
+
+.nf-runner-banner img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 72%;
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: lighten;
+  z-index: 0;
+}
+
+.nf-runner-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, #050505 26%, rgba(5, 5, 5, 0.35) 60%, transparent 100%);
+  z-index: 1;
+}
+
+.nf-runner-copy {
+  position: relative;
+  z-index: 2;
+  text-align: right;
+  max-width: 320px;
+}
+
+.nf-runner-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.7vw, 2.35rem);
+  line-height: 0.94;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ==========================================================================
+   MASSIVE FOOTER WORDMARK (Exact match to NeuroFit Image 1 Bottom Right)
+   ========================================================================== */
+.nf-footer {
+  background: var(--nf-bg);
+  border-top: 1px solid var(--nf-border);
+  padding: 56px 0 0;
+  overflow: hidden;
+}
+
+.nf-footer-giant-wordmark {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(4.8rem, 21vw, 19rem);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: uppercase;
+  user-select: none;
+  padding: 18px 0 24px;
+  white-space: nowrap;
+}
+
+.nf-footer-giant-wordmark span {
+  color: var(--nf-red);
+}
+
+.gymlife-footer {
+  background: var(--nf-bg) !important;
+  border-top: 1px solid var(--nf-border) !important;
+  padding: 56px 0 24px !important;
+}
+
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: var(--nf-dim) !important;
+}
+
+/* Marquee Ticker — ultra clean crimson accent */
+.marquee-ticker-wrap {
+  background: #0a0a0a !important;
+  border-top: 1px solid var(--nf-border) !important;
+  border-bottom: 1px solid var(--nf-border) !important;
+  padding: 14px 0 !important;
+}
+
+.ticker-item {
+  font-family: var(--font-display) !important;
+  font-size: 0.9rem !important;
+  letter-spacing: 0.06em !important;
+  color: #d4d4d4 !important;
+}
+
+/* Mobile Bottom Nav & Drawer */
+.mobile-drawer {
+  background: #090909 !important;
+  border-left: 1px solid var(--nf-border) !important;
+}
+
+/* Back to top button */
+.btn-back-to-top {
+  background: var(--nf-red) !important;
+  color: #ffffff !important;
+  border-radius: 3px !important;
+  border: 1px solid var(--nf-red) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-back-to-top svg {
+  stroke: #ffffff !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Scroll reveal safety */
+.reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Hide legacy unused hero background styles if any */
+.nf-cinematic-modal-trigger {
+  cursor: pointer;
+}
+
+/* Navbar Auth Controls */
+.nf-auth-slot {
+  display: none;
+  align-items: center;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .nf-auth-slot {
+    display: inline-flex;
+  }
+}
+
+.nf-nav-login-link {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d4d4d4;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nf-nav-login-link:hover {
+  color: #ff2e1f;
+}
+
+.nf-nav-auth-btn {
+  padding: 8px 18px !important;
+  font-size: 0.78rem !important;
+}
+
+.nf-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nf-user-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ff2e1f;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nf-user-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.nf-nav-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: rgba(255, 46, 31, 0.16);
+  border: 1px solid rgba(255, 46, 31, 0.45);
+  color: #ff7a70;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.nf-nav-admin-pill:hover {
+  background: #ff2e1f;
+  color: #ffffff;
+}

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Customer Panel &bull; GYMLIFE Athlete Portal</title>
+  <meta name="theme-color" content="#050505" />
+  <link rel="stylesheet" href="css/panels.css" />
+</head>
+<body>
+
+  <!-- Auth Gate (shown when not signed in) -->
+  <div id="authGate" class="gate-wrap hidden">
+    <div class="gate-card">
+      <a href="index.html" class="brand-wordmark">GYM<span class="red">LIFE</span></a>
+      <h1 class="gate-title">SIGN IN TO <span>YOUR PANEL</span></h1>
+      <p class="gate-text">Access your workout logs, saved routines, body goals, BMI metrics, and direct coach support synced to Supabase.</p>
+      <div class="gate-actions">
+        <a href="login.html" class="btn-red">Sign In</a>
+        <a href="login.html?mode=signup" class="btn-outline">Create Account</a>
+        <a href="index.html" class="btn-ghost-sm">Back to Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Customer Portal -->
+  <div id="customerShell" class="panel-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="panelSidebar" class="panel-sidebar">
+      <div>
+        <a href="index.html" class="brand-wordmark">GYM<span class="red">LIFE</span></a>
+        <div class="role-badge customer">● Customer Panel</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-btn active" data-view="overview" onclick="switchView('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button class="sidebar-btn" data-view="workouts" onclick="switchView('workouts')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4v16M18 4v16M2 8h4M18 8h4M2 16h4M18 16h4"/></svg>
+          My Workouts
+        </button>
+        <button class="sidebar-btn" data-view="routines" onclick="switchView('routines')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="15" x2="16" y2="15"/></svg>
+          My Routines
+        </button>
+        <button class="sidebar-btn" data-view="profile" onclick="switchView('profile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Body &amp; Goals
+        </button>
+        <button class="sidebar-btn" data-view="support" onclick="switchView('support')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Support &amp; Help
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="index.html#tracker" class="sidebar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Live Workout Tracker
+        </a>
+        <a id="adminShortcut" href="admin.html" class="sidebar-btn hidden" style="color:#ff7a70;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Admin Panel
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span id="sideAvatar" class="sidebar-avatar">A</span>
+          <div class="sidebar-user-info">
+            <div id="sideName" class="sidebar-user-name">Athlete</div>
+            <div id="sideEmail" class="sidebar-user-email">athlete@gymlife.fit</div>
+          </div>
+        </div>
+        <button class="btn-outline" style="width:100%;" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="panel-main">
+      <header class="panel-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+          <h1 class="panel-title">ATHLETE <span>PANEL</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="index.html" class="btn-ghost-sm">Main Site</a>
+          <a href="index.html#tracker" class="btn-red">Start Workout</a>
+        </div>
+      </header>
+
+      <main class="panel-body">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="panel-view">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Workouts</div>
+              <div id="kpiWorkouts" class="kpi-value">0</div>
+              <div class="kpi-sub">Sessions completed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Volume</div>
+              <div id="kpiVolume" class="kpi-value red">0</div>
+              <div id="kpiVolumeUnit" class="kpi-sub">kg lifted</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Calories Burned</div>
+              <div id="kpiCalories" class="kpi-value">0</div>
+              <div class="kpi-sub">Estimated kcal</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Current BMI</div>
+              <div id="kpiBmi" class="kpi-value">--</div>
+              <div id="kpiGoal" class="kpi-sub">Goal: Muscle Gain</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Recent Workout History</h2>
+                <p id="syncModeNote" class="card-sub">Synced with Supabase</p>
+              </div>
+              <button class="btn-ghost-sm" onclick="switchView('workouts')">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Workout</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Volume</th>
+                    <th>Calories</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewLogsBody">
+                  <tr><td colspan="5" class="empty-box">Loading workouts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MY WORKOUTS -->
+        <section id="view-workouts" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">All My Workouts</h2>
+                <p class="card-sub">Every session saved in your account</p>
+              </div>
+              <a href="index.html#tracker" class="btn-red">+ New Session</a>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Volume</th>
+                    <th>Calories</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="allLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MY ROUTINES -->
+        <section id="view-routines" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">My Saved Routines</h2>
+                <p class="card-sub">Launch or customize training splits in the tracker</p>
+              </div>
+              <a href="index.html#tracker" class="btn-red">Manage in Tracker</a>
+            </div>
+            <div id="routinesGrid" class="mini-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: BODY & GOALS -->
+        <section id="view-profile" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Body Metrics &amp; Training Goal</h2>
+                <p class="card-sub">Updates save directly to your Supabase profile</p>
+              </div>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profName">Full Name</label>
+                  <input id="profName" type="text" required />
+                </div>
+                <div class="field">
+                  <label for="profGoal">Primary Goal</label>
+                  <select id="profGoal">
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="Fat Loss">Fat Loss</option>
+                    <option value="Strength & Power">Strength &amp; Power</option>
+                    <option value="Endurance / HIIT">Endurance / HIIT</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profUnit">Weight Unit</label>
+                  <select id="profUnit">
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="lbs">Pounds (lbs)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profWeight">Weight (kg)</label>
+                  <input id="profWeight" type="number" step="0.5" min="25" max="300" />
+                </div>
+                <div class="field">
+                  <label for="profHeight">Height (cm)</label>
+                  <input id="profHeight" type="number" min="100" max="240" />
+                </div>
+                <div class="field">
+                  <label for="profAge">Age</label>
+                  <input id="profAge" type="number" min="12" max="100" />
+                </div>
+                <div class="field">
+                  <label for="profGender">Gender</label>
+                  <select id="profGender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 20px;">
+                <button type="submit" class="btn-red">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SUPPORT -->
+        <section id="view-support" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Message Coach / Admin</h2>
+                <p class="card-sub">Sent straight to the Admin Panel inbox in Supabase</p>
+              </div>
+            </div>
+
+            <form id="supportForm" onsubmit="submitSupport(event)">
+              <div class="field" style="margin-bottom: 14px;">
+                <label for="supPhone">Phone (Optional)</label>
+                <input id="supPhone" type="text" placeholder="+91 98765 43210" />
+              </div>
+              <div class="field" style="margin-bottom: 16px;">
+                <label for="supMessage">Your Question or Feedback</label>
+                <textarea id="supMessage" rows="5" required placeholder="Tell our coaches what you need help with..."></textarea>
+              </div>
+              <button type="submit" class="btn-red">Send Message</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentUser = null;
+    let profileData = {};
+    let workoutLogs = [];
+    let routinesList = [];
+
+    function toast(msg, type = "info") {
+      const bar = document.getElementById("toastBar");
+      const el = document.createElement("div");
+      el.className = "toast-msg " + (type === "success" ? "success" : "");
+      el.textContent = msg;
+      bar.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function formatDuration(sec) {
+      const s = Number(sec) || 0;
+      const m = Math.floor(s / 60);
+      return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("panelSidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("hidden", !open);
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".sidebar-btn[data-view]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-view") === view);
+      });
+      document.querySelectorAll(".panel-view").forEach((v) => {
+        v.classList.toggle("hidden", v.id !== "view-" + view);
+      });
+      toggleSidebar(false);
+    }
+
+    async function handleLogout() {
+      await window.gymlifeAuth.logout();
+      window.location.href = "index.html";
+    }
+
+    function renderAll() {
+      const unit = profileData.unit || "kg";
+      const totalVolume = workoutLogs.reduce((sum, l) => sum + (Number(l.total_volume ?? l.totalVolume) || 0), 0);
+      const totalCalories = workoutLogs.reduce((sum, l) => sum + (Number(l.calories_burned ?? l.caloriesBurned) || 0), 0);
+      const w = Number(profileData.weight_kg) || 75;
+      const h = (Number(profileData.height_cm) || 178) / 100;
+      const bmi = h > 0 ? (w / (h * h)).toFixed(1) : "--";
+
+      document.getElementById("kpiWorkouts").textContent = workoutLogs.length;
+      document.getElementById("kpiVolume").textContent = Math.round(totalVolume).toLocaleString();
+      document.getElementById("kpiVolumeUnit").textContent = unit + " lifted";
+      document.getElementById("kpiCalories").textContent = Math.round(totalCalories).toLocaleString();
+      document.getElementById("kpiBmi").textContent = bmi;
+      document.getElementById("kpiGoal").textContent = "Goal: " + (profileData.goal || "Muscle Gain");
+
+      const rowHtml = (l, withDelete) => {
+        const dateStr = new Date(l.workout_date || l.date || Date.now()).toLocaleDateString();
+        const dur = formatDuration(l.duration_seconds ?? l.durationSeconds);
+        const vol = Math.round(Number(l.total_volume ?? l.totalVolume) || 0).toLocaleString() + " " + unit;
+        const cal = (l.calories_burned ?? l.caloriesBurned ?? 0) + " kcal";
+        return `<tr>
+          <td><strong>${escapeHtml(l.title || "Workout")}</strong></td>
+          <td>${dateStr}</td>
+          <td>${dur}</td>
+          <td>${vol}</td>
+          <td>${cal}</td>
+          ${withDelete ? `<td><button class="btn-danger-sm" onclick="deleteLog('${escapeHtml(l.id)}')">Delete</button></td>` : ""}
+        </tr>`;
+      };
+
+      document.getElementById("overviewLogsBody").innerHTML = workoutLogs.length
+        ? workoutLogs.slice(0, 5).map((l) => rowHtml(l, false)).join("")
+        : '<tr><td colspan="5" class="empty-box">No workouts logged yet. Click <strong>Start Workout</strong> to begin!</td></tr>';
+
+      document.getElementById("allLogsBody").innerHTML = workoutLogs.length
+        ? workoutLogs.map((l) => rowHtml(l, true)).join("")
+        : '<tr><td colspan="6" class="empty-box">No workouts recorded yet.</td></tr>';
+
+      document.getElementById("routinesGrid").innerHTML = routinesList.length
+        ? routinesList.map((r) => `
+          <div class="mini-card">
+            <div>
+              <span class="pill pill-red" style="margin-bottom:8px;">${escapeHtml(r.category || "Routine")}</span>
+              <h4>${escapeHtml(r.title)}</h4>
+              <p>${escapeHtml(r.description || r.target_muscle || r.targetMuscle || "")}</p>
+            </div>
+            <a href="index.html#tracker" class="btn-outline" style="width:100%;">Open in Tracker &rarr;</a>
+          </div>
+        `).join("")
+        : '<div class="empty-box">No custom routines saved yet. Build one inside the Live Workout Tracker!</div>';
+
+      document.getElementById("profName").value = profileData.full_name || currentUser.name || "";
+      document.getElementById("profGoal").value = profileData.goal || "Muscle Gain";
+      document.getElementById("profUnit").value = profileData.unit || "kg";
+      document.getElementById("profWeight").value = profileData.weight_kg ?? 75;
+      document.getElementById("profHeight").value = profileData.height_cm ?? 178;
+      document.getElementById("profAge").value = profileData.age ?? 26;
+      document.getElementById("profGender").value = profileData.gender || "male";
+    }
+
+    async function loadData() {
+      const sb = await window.gymlifeSupabase.ready();
+      if (sb && currentUser.provider === "supabase") {
+        document.getElementById("syncModeNote").textContent = "● Live cloud data from Supabase";
+        const [pRes, lRes, rRes] = await Promise.all([
+          sb.from("profiles").select("*").eq("id", currentUser.id).maybeSingle(),
+          sb.from("workout_logs").select("*").eq("user_id", currentUser.id).order("workout_date", { ascending: false }),
+          sb.from("routines").select("*").eq("user_id", currentUser.id).order("updated_at", { ascending: false })
+        ]);
+        if (pRes.data) profileData = pRes.data;
+        if (lRes.data) workoutLogs = lRes.data;
+        if (rRes.data) routinesList = rRes.data;
+        if (profileData.role === "admin") {
+          document.getElementById("adminShortcut").classList.remove("hidden");
+        }
+      } else {
+        document.getElementById("syncModeNote").textContent = "Previewing local browser data (sign in with Supabase account for cloud sync)";
+        try {
+          const settings = JSON.parse(localStorage.getItem("pulse_fit_user_settings_v1") || "{}");
+          profileData = {
+            full_name: currentUser.name,
+            goal: currentUser.goal || settings.goal || "Muscle Gain",
+            unit: settings.unit || "kg",
+            weight_kg: settings.weightKg || 75,
+            height_cm: settings.heightCm || 178,
+            age: settings.age || 26,
+            gender: settings.gender || "male"
+          };
+          workoutLogs = JSON.parse(localStorage.getItem("pulse_fit_workout_logs_v1") || "[]");
+          routinesList = JSON.parse(localStorage.getItem("pulse_fit_routines_v1") || "[]");
+        } catch {}
+      }
+      renderAll();
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const payload = {
+        full_name: document.getElementById("profName").value.trim(),
+        goal: document.getElementById("profGoal").value,
+        unit: document.getElementById("profUnit").value,
+        weight_kg: Number(document.getElementById("profWeight").value) || 75,
+        height_cm: Number(document.getElementById("profHeight").value) || 178,
+        age: Number(document.getElementById("profAge").value) || 26,
+        gender: document.getElementById("profGender").value,
+        updated_at: new Date().toISOString()
+      };
+
+      const sb = window.gymlifeSupabase.getClient();
+      if (sb && currentUser.provider === "supabase") {
+        const { error } = await sb.from("profiles").update(payload).eq("id", currentUser.id);
+        if (error) {
+          toast("Save failed: " + error.message);
+          return;
+        }
+      }
+      profileData = { ...profileData, ...payload };
+      document.getElementById("sideName").textContent = payload.full_name;
+      renderAll();
+      toast("Profile & goals saved!", "success");
+    }
+
+    async function deleteLog(id) {
+      const sb = window.gymlifeSupabase.getClient();
+      if (sb && currentUser.provider === "supabase") {
+        const { error } = await sb.from("workout_logs").delete().eq("user_id", currentUser.id).eq("id", id);
+        if (error) return toast("Delete failed: " + error.message);
+      } else {
+        const next = workoutLogs.filter((l) => l.id !== id);
+        localStorage.setItem("pulse_fit_workout_logs_v1", JSON.stringify(next));
+      }
+      workoutLogs = workoutLogs.filter((l) => l.id !== id);
+      renderAll();
+      toast("Workout log deleted.", "success");
+    }
+
+    async function submitSupport(e) {
+      e.preventDefault();
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: profileData.full_name || currentUser.name,
+          email: currentUser.email,
+          phoneOrWebsite: document.getElementById("supPhone").value.trim(),
+          message: document.getElementById("supMessage").value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        toast(data.error || "Could not send message.");
+        return;
+      }
+      document.getElementById("supportForm").reset();
+      toast("Message sent to Admin inbox!", "success");
+    }
+
+    async function boot() {
+      await window.gymlifeSupabase.ready();
+      const sb = window.gymlifeSupabase.getClient();
+      if (sb) {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session && data.session.user) {
+          const u = data.session.user;
+          currentUser = {
+            id: u.id,
+            email: u.email,
+            name: (u.user_metadata && u.user_metadata.full_name) || u.email.split("@")[0],
+            provider: "supabase"
+          };
+        }
+      }
+      if (!currentUser) currentUser = window.gymlifeAuth.getCurrentUser();
+
+      if (!currentUser) {
+        document.getElementById("authGate").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("customerShell").classList.remove("hidden");
+      document.getElementById("sideName").textContent = currentUser.name;
+      document.getElementById("sideEmail").textContent = currentUser.email;
+      document.getElementById("sideAvatar").textContent = (currentUser.name || "A").charAt(0).toUpperCase();
+      await loadData();
+    }
+
+    document.addEventListener("DOMContentLoaded", boot);
+  </script>
+</body>
+</html>

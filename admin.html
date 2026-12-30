@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Admin Panel &bull; GYMLIFE Command Center</title>
+  <meta name="theme-color" content="#050505" />
+  <link rel="stylesheet" href="css/panels.css" />
+</head>
+<body>
+
+  <!-- Access Restricted Gate -->
+  <div id="adminGate" class="gate-wrap hidden">
+    <div class="gate-card">
+      <a href="index.html" class="brand-wordmark">GYM<span class="red">LIFE</span></a>
+      <h1 class="gate-title">ADMIN <span>ACCESS ONLY</span></h1>
+      <p id="gateMessage" class="gate-text">
+        This command center is protected by Supabase Row Level Security. Sign in with an administrator account to manage members, inquiries, and subscribers.
+      </p>
+      <div id="promoteHint" class="gate-code hidden">update public.profiles
+set role = 'admin'
+where email = 'your-email@example.com';</div>
+      <div class="gate-actions">
+        <a href="login.html" class="btn-red">Sign In</a>
+        <a href="customer.html" class="btn-outline">Customer Panel</a>
+        <a href="index.html" class="btn-ghost-sm">Main Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Command Center -->
+  <div id="adminShell" class="panel-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="panelSidebar" class="panel-sidebar">
+      <div>
+        <a href="index.html" class="brand-wordmark">GYM<span class="red">LIFE</span></a>
+        <div class="role-badge admin">● Admin Command</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-btn active" data-view="overview" onclick="switchView('overview')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </button>
+        <button class="sidebar-btn" data-view="members" onclick="switchView('members')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Members
+        </button>
+        <button class="sidebar-btn" data-view="inquiries" onclick="switchView('inquiries')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Inquiries
+        </button>
+        <button class="sidebar-btn" data-view="subscribers" onclick="switchView('subscribers')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          Subscribers
+        </button>
+        <button class="sidebar-btn" data-view="activity" onclick="switchView('activity')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Workout Activity
+        </button>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="customer.html" class="sidebar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Customer Panel
+        </a>
+        <a href="index.html" class="sidebar-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Live Website
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <span id="sideAvatar" class="sidebar-avatar">A</span>
+          <div class="sidebar-user-info">
+            <div id="sideName" class="sidebar-user-name">Admin</div>
+            <div id="sideEmail" class="sidebar-user-email">admin@gymlife.fit</div>
+          </div>
+        </div>
+        <button class="btn-outline" style="width:100%;" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="panel-main">
+      <header class="panel-topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+          </button>
+          <h1 class="panel-title">ADMIN <span>PANEL</span></h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-ghost-sm" onclick="loadAdminData()">↻ Refresh</button>
+          <a href="index.html" class="btn-red">View Live Site</a>
+        </div>
+      </header>
+
+      <main class="panel-body">
+        <!-- OVERVIEW -->
+        <section id="view-overview" class="panel-view">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Registered Members</div>
+              <div id="kpiMembers" class="kpi-value">0</div>
+              <div class="kpi-sub">Total Supabase profiles</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Workouts</div>
+              <div id="kpiLogs" class="kpi-value red">0</div>
+              <div class="kpi-sub">Logged across all athletes</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Open Inquiries</div>
+              <div id="kpiOpenInq" class="kpi-value">0</div>
+              <div class="kpi-sub">Awaiting response</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Subscribers</div>
+              <div id="kpiSubs" class="kpi-value">0</div>
+              <div class="kpi-sub">Newsletter list</div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Latest Support Inquiries</h2>
+                <p class="card-sub">Messages submitted from website &amp; Customer Panel</p>
+              </div>
+              <button class="btn-ghost-sm" onclick="switchView('inquiries')">Manage All</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="overviewInqBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- MEMBERS -->
+        <section id="view-members" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Members Directory</h2>
+                <p class="card-sub">All customers &amp; administrators registered in Supabase</p>
+              </div>
+              <input id="memberSearch" class="search-input" placeholder="Search name or email..." oninput="renderMembers()" />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Goal</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                  </tr>
+                </thead>
+                <tbody id="membersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- INQUIRIES -->
+        <section id="view-inquiries" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Contact Inquiries</h2>
+                <p class="card-sub">Mark inquiries resolved or remove spam</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sender</th>
+                    <th>Contact</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUBSCRIBERS -->
+        <section id="view-subscribers" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Newsletter Subscribers</h2>
+                <p class="card-sub">Emails collected from footer newsletter form</p>
+              </div>
+              <button class="btn-outline" onclick="exportSubscribersCsv()">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Email</th>
+                    <th>Subscribed On</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="subscribersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- WORKOUT ACTIVITY -->
+        <section id="view-activity" class="panel-view hidden">
+          <div class="panel-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Global Workout Activity</h2>
+                <p class="card-sub">Recent sessions completed by all members</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Workout</th>
+                    <th>Athlete</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Volume</th>
+                    <th>Calories</th>
+                  </tr>
+                </thead>
+                <tbody id="activityBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let sb = null;
+    let members = [];
+    let inquiries = [];
+    let subscribers = [];
+    let logs = [];
+
+    function toast(msg, type = "info") {
+      const bar = document.getElementById("toastBar");
+      const el = document.createElement("div");
+      el.className = "toast-msg " + (type === "success" ? "success" : "");
+      el.textContent = msg;
+      bar.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("panelSidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("hidden", !open);
+    }
+
+    function switchView(view) {
+      document.querySelectorAll(".sidebar-btn[data-view]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-view") === view);
+      });
+      document.querySelectorAll(".panel-view").forEach((v) => {
+        v.classList.toggle("hidden", v.id !== "view-" + view);
+      });
+      toggleSidebar(false);
+    }
+
+    async function handleLogout() {
+      await window.gymlifeAuth.logout();
+      window.location.href = "index.html";
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById("memberSearch")?.value || "").trim().toLowerCase();
+      const filtered = members.filter((m) =>
+        !q || (m.full_name || "").toLowerCase().includes(q) || (m.email || "").toLowerCase().includes(q)
+      );
+      document.getElementById("membersBody").innerHTML = filtered.length
+        ? filtered.map((m) => `<tr>
+            <td><strong>${escapeHtml(m.full_name || "Athlete")}</strong></td>
+            <td>${escapeHtml(m.email)}</td>
+            <td>${escapeHtml(m.goal || "-")}</td>
+            <td><span class="pill ${m.role === "admin" ? "pill-red" : "pill-green"}">${escapeHtml(m.role || "customer")}</span></td>
+            <td>${new Date(m.created_at).toLocaleDateString()}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="5" class="empty-box">No members found.</td></tr>';
+    }
+
+    function renderAll() {
+      document.getElementById("kpiMembers").textContent = members.length;
+      document.getElementById("kpiLogs").textContent = logs.length;
+      document.getElementById("kpiOpenInq").textContent = inquiries.filter((i) => i.status !== "resolved").length;
+      document.getElementById("kpiSubs").textContent = subscribers.length;
+
+      document.getElementById("overviewInqBody").innerHTML = inquiries.length
+        ? inquiries.slice(0, 5).map((i) => `<tr>
+            <td><strong>${escapeHtml(i.name)}</strong></td>
+            <td>${escapeHtml(i.email)}</td>
+            <td style="max-width:260px;">${escapeHtml(i.message)}</td>
+            <td><span class="pill ${i.status === "resolved" ? "pill-green" : "pill-gold"}">${escapeHtml(i.status || "new")}</span></td>
+            <td>${new Date(i.created_at).toLocaleDateString()}</td>
+          </tr>`).join("")
+        : '<tr><td colspan="5" class="empty-box">No inquiries yet.</td></tr>';
+
+      renderMembers();
+
+      document.getElementById("inquiriesBody").innerHTML = inquiries.length
+        ? inquiries.map((i) => `<tr>
+            <td><strong>${escapeHtml(i.name)}</strong></td>
+            <td>${escapeHtml(i.email)}${i.phone_or_website ? `<br><span style="color:var(--muted);font-size:0.72rem;">${escapeHtml(i.phone_or_website)}</span>` : ""}</td>
+            <td style="max-width:300px;">${escapeHtml(i.message)}</td>
+            <td><span class="pill ${i.status === "resolved" ? "pill-green" : "pill-gold"}">${escapeHtml(i.status || "new")}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="${i.status === "resolved" ? "btn-ghost-sm" : "btn-success-sm"}" onclick="toggleInquiryStatus('${i.id}', '${i.status === "resolved" ? "new" : "resolved"}')">
+                ${i.status === "resolved" ? "Reopen" : "Resolve"}
+              </button>
+              <button class="btn-danger-sm" onclick="deleteInquiry('${i.id}')">Delete</button>
+            </td>
+          </tr>`).join("")
+        : '<tr><td colspan="5" class="empty-box">Inbox is empty.</td></tr>';
+
+      document.getElementById("subscribersBody").innerHTML = subscribers.length
+        ? subscribers.map((s) => `<tr>
+            <td><strong>${escapeHtml(s.email)}</strong></td>
+            <td>${new Date(s.created_at).toLocaleDateString()}</td>
+            <td><button class="btn-danger-sm" onclick="deleteSubscriber('${s.id}')">Remove</button></td>
+          </tr>`).join("")
+        : '<tr><td colspan="3" class="empty-box">No subscribers yet.</td></tr>';
+
+      const userMap = new Map(members.map((m) => [m.id, m.full_name || m.email]));
+      document.getElementById("activityBody").innerHTML = logs.length
+        ? logs.map((l) => `<tr>
+            <td><strong>${escapeHtml(l.title)}</strong></td>
+            <td>${escapeHtml(userMap.get(l.user_id) || "Member")}</td>
+            <td>${new Date(l.workout_date).toLocaleDateString()}</td>
+            <td>${Math.floor((Number(l.duration_seconds) || 0) / 60)}m</td>
+            <td>${Math.round(Number(l.total_volume) || 0).toLocaleString()}</td>
+            <td>${l.calories_burned || 0} kcal</td>
+          </tr>`).join("")
+        : '<tr><td colspan="6" class="empty-box">No workout activity logged yet.</td></tr>';
+    }
+
+    async function loadAdminData() {
+      const [mRes, iRes, sRes, lRes] = await Promise.all([
+        sb.from("profiles").select("*").order("created_at", { ascending: false }),
+        sb.from("contact_messages").select("*").order("created_at", { ascending: false }),
+        sb.from("newsletter_subscribers").select("*").order("created_at", { ascending: false }),
+        sb.from("workout_logs").select("*").order("workout_date", { ascending: false }).limit(100)
+      ]);
+      members = mRes.data || [];
+      inquiries = iRes.data || [];
+      subscribers = sRes.data || [];
+      logs = lRes.data || [];
+      renderAll();
+    }
+
+    async function toggleInquiryStatus(id, nextStatus) {
+      const { error } = await sb.from("contact_messages").update({ status: nextStatus }).eq("id", id);
+      if (error) return toast("Update failed: " + error.message);
+      const found = inquiries.find((i) => i.id === id);
+      if (found) found.status = nextStatus;
+      renderAll();
+      toast(`Marked inquiry as ${nextStatus}.`, "success");
+    }
+
+    async function deleteInquiry(id) {
+      const { error } = await sb.from("contact_messages").delete().eq("id", id);
+      if (error) return toast("Delete failed: " + error.message);
+      inquiries = inquiries.filter((i) => i.id !== id);
+      renderAll();
+      toast("Inquiry deleted.", "success");
+    }
+
+    async function deleteSubscriber(id) {
+      const { error } = await sb.from("newsletter_subscribers").delete().eq("id", id);
+      if (error) return toast("Delete failed: " + error.message);
+      subscribers = subscribers.filter((s) => s.id !== id);
+      renderAll();
+      toast("Subscriber removed.", "success");
+    }
+
+    function exportSubscribersCsv() {
+      const csv = ["email,created_at", ...subscribers.map((s) => `"${s.email}","${s.created_at}"`)].join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gymlife-subscribers.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("Exported subscribers CSV.", "success");
+    }
+
+    async function boot() {
+      sb = await window.gymlifeSupabase.ready();
+      if (!sb) {
+        document.getElementById("adminGate").classList.remove("hidden");
+        document.getElementById("gateMessage").textContent = "Supabase is not configured. Add SUPABASE_URL and SUPABASE_ANON_KEY to .env to unlock the Admin Panel.";
+        return;
+      }
+
+      const { data } = await sb.auth.getSession();
+      if (!data || !data.session || !data.session.user) {
+        document.getElementById("adminGate").classList.remove("hidden");
+        return;
+      }
+
+      const user = data.session.user;
+      const { data: roleData } = await sb.rpc("get_my_role");
+      if (roleData !== "admin") {
+        document.getElementById("adminGate").classList.remove("hidden");
+        document.getElementById("gateMessage").textContent = `Signed in as ${user.email}, which has role "customer". To promote an account to admin, run this SQL in Supabase Dashboard:`;
+        document.getElementById("promoteHint").textContent = `update public.profiles\nset role = 'admin'\nwhere email = '${user.email}';`;
+        document.getElementById("promoteHint").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("adminShell").classList.remove("hidden");
+      const displayName = (user.user_metadata && user.user_metadata.full_name) || user.email.split("@")[0];
+      document.getElementById("sideName").textContent = displayName;
+      document.getElementById("sideEmail").textContent = user.email;
+      document.getElementById("sideAvatar").textContent = displayName.charAt(0).toUpperCase();
+      await loadAdminData();
+    }
+
+    document.addEventListener("DOMContentLoaded", boot);
+  </script>
+</body>
+</html>
